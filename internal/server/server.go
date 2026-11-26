@@ -8,11 +8,11 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/TabletBoii/yt-sound-cutter/internal/config"
-	"github.com/TabletBoii/yt-sound-cutter/internal/deps"
-	"github.com/TabletBoii/yt-sound-cutter/internal/jobs"
-	"github.com/TabletBoii/yt-sound-cutter/internal/youtube"
-	"github.com/TabletBoii/yt-sound-cutter/web"
+	"github.com/TabletBoii/Youtube-Cutter/internal/config"
+	"github.com/TabletBoii/Youtube-Cutter/internal/deps"
+	"github.com/TabletBoii/Youtube-Cutter/internal/jobs"
+	"github.com/TabletBoii/Youtube-Cutter/internal/youtube"
+	"github.com/TabletBoii/Youtube-Cutter/web"
 )
 
 type Options struct {

@@ -11,7 +11,7 @@
 #define AppName "Нарезка звуков"
 #define AppNameEN "YT Sound Cutter"
 #define AppExe "YT-Sound-Cutter.exe"
-#define AppURL "https://github.com/TabletBoii/yt-sound-cutter"
+#define AppURL "https://github.com/TabletBoii/Youtube-Cutter"
 
 [Setup]
 AppId={{55CECC11-AA35-4923-9F1A-AD526F10FA45}

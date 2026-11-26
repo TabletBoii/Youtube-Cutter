@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/TabletBoii/yt-sound-cutter/internal/timeparse"
+	"github.com/TabletBoii/Youtube-Cutter/internal/timeparse"
 )
 
 var youtubeHosts = map[string]bool{

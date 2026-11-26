@@ -15,10 +15,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/TabletBoii/yt-sound-cutter/internal/audio"
-	"github.com/TabletBoii/yt-sound-cutter/internal/config"
-	"github.com/TabletBoii/yt-sound-cutter/internal/timeparse"
-	"github.com/TabletBoii/yt-sound-cutter/internal/youtube"
+	"github.com/TabletBoii/Youtube-Cutter/internal/audio"
+	"github.com/TabletBoii/Youtube-Cutter/internal/config"
+	"github.com/TabletBoii/Youtube-Cutter/internal/timeparse"
+	"github.com/TabletBoii/Youtube-Cutter/internal/youtube"
 )
 
 const (

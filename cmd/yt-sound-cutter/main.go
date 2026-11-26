@@ -17,11 +17,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/TabletBoii/yt-sound-cutter/internal/config"
-	"github.com/TabletBoii/yt-sound-cutter/internal/deps"
-	"github.com/TabletBoii/yt-sound-cutter/internal/jobs"
-	"github.com/TabletBoii/yt-sound-cutter/internal/server"
-	"github.com/TabletBoii/yt-sound-cutter/internal/youtube"
+	"github.com/TabletBoii/Youtube-Cutter/internal/config"
+	"github.com/TabletBoii/Youtube-Cutter/internal/deps"
+	"github.com/TabletBoii/Youtube-Cutter/internal/jobs"
+	"github.com/TabletBoii/Youtube-Cutter/internal/server"
+	"github.com/TabletBoii/Youtube-Cutter/internal/youtube"
 )
 
 var version = "dev"

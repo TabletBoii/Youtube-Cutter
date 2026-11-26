@@ -1,4 +1,4 @@
-module github.com/TabletBoii/yt-sound-cutter
+module github.com/TabletBoii/Youtube-Cutter
 
 go 1.26.0
 

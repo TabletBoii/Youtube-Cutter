@@ -17,8 +17,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TabletBoii/yt-sound-cutter/internal/config"
-	"github.com/TabletBoii/yt-sound-cutter/internal/testutil"
+	"github.com/TabletBoii/Youtube-Cutter/internal/config"
+	"github.com/TabletBoii/Youtube-Cutter/internal/testutil"
 )
 
 func TestMain(m *testing.M) {

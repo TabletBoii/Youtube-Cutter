@@ -13,11 +13,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/TabletBoii/yt-sound-cutter/internal/audio"
-	"github.com/TabletBoii/yt-sound-cutter/internal/deps"
-	"github.com/TabletBoii/yt-sound-cutter/internal/jobs"
-	"github.com/TabletBoii/yt-sound-cutter/internal/timeparse"
-	"github.com/TabletBoii/yt-sound-cutter/internal/youtube"
+	"github.com/TabletBoii/Youtube-Cutter/internal/audio"
+	"github.com/TabletBoii/Youtube-Cutter/internal/deps"
+	"github.com/TabletBoii/Youtube-Cutter/internal/jobs"
+	"github.com/TabletBoii/Youtube-Cutter/internal/timeparse"
+	"github.com/TabletBoii/Youtube-Cutter/internal/youtube"
 )
 
 func (s *Server) getConfig(w http.ResponseWriter, r *http.Request) {

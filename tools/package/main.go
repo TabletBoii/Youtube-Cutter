@@ -18,7 +18,7 @@ import (
 const (
 	mainPkg = "./cmd/yt-sound-cutter"
 
-	homepage  = "https://github.com/TabletBoii/yt-sound-cutter"
+	homepage  = "https://github.com/TabletBoii/Youtube-Cutter"
 	publisher = "TabletBoii"
 	summaryRU = "Вырезать звук из видео YouTube и скачать в mp3, ogg, wav или m4a"
 	summaryEN = "Cut sounds from YouTube videos and save them as mp3, ogg, wav or m4a"

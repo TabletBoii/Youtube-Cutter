@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/TabletBoii/yt-sound-cutter/internal/testutil"
+	"github.com/TabletBoii/Youtube-Cutter/internal/testutil"
 )
 
 func TestBuildArgsShape(t *testing.T) {

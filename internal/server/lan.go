@@ -18,7 +18,7 @@ import (
 
 	"rsc.io/qr"
 
-	"github.com/TabletBoii/yt-sound-cutter/internal/config"
+	"github.com/TabletBoii/Youtube-Cutter/internal/config"
 )
 
 const lanCookie = "ytc_key"

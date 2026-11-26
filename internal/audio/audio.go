@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/TabletBoii/yt-sound-cutter/internal/procutil"
+	"github.com/TabletBoii/Youtube-Cutter/internal/procutil"
 )
 
 type Error struct{ Message string }

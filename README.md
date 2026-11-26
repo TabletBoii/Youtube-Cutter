@@ -11,15 +11,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/TabletBoii/yt-sound-cutter/releases/latest"><img alt="Последняя версия" src="https://img.shields.io/github/v/release/TabletBoii/yt-sound-cutter?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F"></a>
-  <a href="https://github.com/TabletBoii/yt-sound-cutter/releases"><img alt="Скачивания" src="https://img.shields.io/github/downloads/TabletBoii/yt-sound-cutter/total?label=%D1%81%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9"></a>
-  <a href="https://github.com/TabletBoii/yt-sound-cutter/actions/workflows/build.yml"><img alt="Сборка" src="https://github.com/TabletBoii/yt-sound-cutter/actions/workflows/build.yml/badge.svg"></a>
+  <a href="https://github.com/TabletBoii/Youtube-Cutter/releases/latest"><img alt="Последняя версия" src="https://img.shields.io/github/v/release/TabletBoii/Youtube-Cutter?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F"></a>
+  <a href="https://github.com/TabletBoii/Youtube-Cutter/releases"><img alt="Скачивания" src="https://img.shields.io/github/downloads/TabletBoii/Youtube-Cutter/total?label=%D1%81%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9"></a>
+  <a href="https://github.com/TabletBoii/Youtube-Cutter/actions/workflows/build.yml"><img alt="Сборка" src="https://github.com/TabletBoii/Youtube-Cutter/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/TabletBoii/yt-sound-cutter/releases/latest/download/YT-Sound-Cutter-Setup.exe"><b>Скачать для Windows</b></a> ·
+  <a href="https://github.com/TabletBoii/Youtube-Cutter/releases/latest/download/YT-Sound-Cutter-Setup.exe"><b>Скачать для Windows</b></a> ·
   <a href="#скачать">Linux, macOS, Android</a> ·
-  <a href="https://tabletboii.github.io/yt-sound-cutter/">Сайт</a> ·
+  <a href="https://tabletboii.github.io/Youtube-Cutter/">Сайт</a> ·
   <a href="#english">English</a>
 </p>
 
@@ -35,15 +35,15 @@
 
 ## Скачать
 
-Ссылки ведут на последнюю версию со страницы [Releases](https://github.com/TabletBoii/yt-sound-cutter/releases/latest).
+Ссылки ведут на последнюю версию со страницы [Releases](https://github.com/TabletBoii/Youtube-Cutter/releases/latest).
 
 | Система | Установщик (рекомендуется) | Portable, без установки |
 |---|---|---|
-| **Windows 10 и 11** | [YT-Sound-Cutter-Setup.exe](https://github.com/TabletBoii/yt-sound-cutter/releases/latest/download/YT-Sound-Cutter-Setup.exe) | [x64](https://github.com/TabletBoii/yt-sound-cutter/releases/latest/download/YT-Sound-Cutter-Windows-x64-Portable.zip) · [ARM64](https://github.com/TabletBoii/yt-sound-cutter/releases/latest/download/YT-Sound-Cutter-Windows-ARM64-Portable.zip) |
-| **Ubuntu, Debian, Linux Mint** | [.deb x64](https://github.com/TabletBoii/yt-sound-cutter/releases/latest/download/YT-Sound-Cutter-Linux-x64.deb) · [.deb ARM64](https://github.com/TabletBoii/yt-sound-cutter/releases/latest/download/YT-Sound-Cutter-Linux-ARM64.deb) | [x64](https://github.com/TabletBoii/yt-sound-cutter/releases/latest/download/YT-Sound-Cutter-Linux-x64-Portable.tar.gz) · [ARM64](https://github.com/TabletBoii/yt-sound-cutter/releases/latest/download/YT-Sound-Cutter-Linux-ARM64-Portable.tar.gz) |
-| **Fedora, openSUSE** | [.rpm x64](https://github.com/TabletBoii/yt-sound-cutter/releases/latest/download/YT-Sound-Cutter-Linux-x64.rpm) · [.rpm ARM64](https://github.com/TabletBoii/yt-sound-cutter/releases/latest/download/YT-Sound-Cutter-Linux-ARM64.rpm) | те же portable-архивы |
-| **macOS 12+** (Intel и Apple Silicon) | [YT-Sound-Cutter-macOS.dmg](https://github.com/TabletBoii/yt-sound-cutter/releases/latest/download/YT-Sound-Cutter-macOS.dmg) | [.zip](https://github.com/TabletBoii/yt-sound-cutter/releases/latest/download/YT-Sound-Cutter-macOS.zip) |
-| **Android 10+** | [YT-Sound-Cutter.apk](https://github.com/TabletBoii/yt-sound-cutter/releases/latest/download/YT-Sound-Cutter.apk) (~60 МБ) | — |
+| **Windows 10 и 11** | [YT-Sound-Cutter-Setup.exe](https://github.com/TabletBoii/Youtube-Cutter/releases/latest/download/YT-Sound-Cutter-Setup.exe) | [x64](https://github.com/TabletBoii/Youtube-Cutter/releases/latest/download/YT-Sound-Cutter-Windows-x64-Portable.zip) · [ARM64](https://github.com/TabletBoii/Youtube-Cutter/releases/latest/download/YT-Sound-Cutter-Windows-ARM64-Portable.zip) |
+| **Ubuntu, Debian, Linux Mint** | [.deb x64](https://github.com/TabletBoii/Youtube-Cutter/releases/latest/download/YT-Sound-Cutter-Linux-x64.deb) · [.deb ARM64](https://github.com/TabletBoii/Youtube-Cutter/releases/latest/download/YT-Sound-Cutter-Linux-ARM64.deb) | [x64](https://github.com/TabletBoii/Youtube-Cutter/releases/latest/download/YT-Sound-Cutter-Linux-x64-Portable.tar.gz) · [ARM64](https://github.com/TabletBoii/Youtube-Cutter/releases/latest/download/YT-Sound-Cutter-Linux-ARM64-Portable.tar.gz) |
+| **Fedora, openSUSE** | [.rpm x64](https://github.com/TabletBoii/Youtube-Cutter/releases/latest/download/YT-Sound-Cutter-Linux-x64.rpm) · [.rpm ARM64](https://github.com/TabletBoii/Youtube-Cutter/releases/latest/download/YT-Sound-Cutter-Linux-ARM64.rpm) | те же portable-архивы |
+| **macOS 12+** (Intel и Apple Silicon) | [YT-Sound-Cutter-macOS.dmg](https://github.com/TabletBoii/Youtube-Cutter/releases/latest/download/YT-Sound-Cutter-macOS.dmg) | [.zip](https://github.com/TabletBoii/Youtube-Cutter/releases/latest/download/YT-Sound-Cutter-macOS.zip) |
+| **Android 10+** | [YT-Sound-Cutter.apk](https://github.com/TabletBoii/Youtube-Cutter/releases/latest/download/YT-Sound-Cutter.apk) (~60 МБ) | — |
 | **iPhone** | — | с компьютера по QR-коду, см. [«Телефон»](#телефон) |
 
 - **Установщик Windows** ставит программу только для вас, без прав администратора, в `%LOCALAPPDATA%\Programs\YT Sound Cutter`.
@@ -220,10 +220,10 @@ curl -OJ localhost:8000/api/clips/$JOB/file   # сохранит под назв
 ./build.sh test
 ```
 
-Или одной командой, если Go уже стоит: `go install github.com/TabletBoii/yt-sound-cutter/cmd/yt-sound-cutter@latest`.
+Или одной командой, если Go уже стоит: `go install github.com/TabletBoii/Youtube-Cutter/cmd/yt-sound-cutter@latest`.
 
 Версия программы задаётся в файле `VERSION`.
-[GitHub Actions](.github/workflows/build.yml) прогоняет тесты и собирает все файлы. При пуше тега `v1.2.3` (он должен совпадать с `VERSION`) файлы выкладываются в [Releases](https://github.com/TabletBoii/yt-sound-cutter/releases).
+[GitHub Actions](.github/workflows/build.yml) прогоняет тесты и собирает все файлы. При пуше тега `v1.2.3` (он должен совпадать с `VERSION`) файлы выкладываются в [Releases](https://github.com/TabletBoii/Youtube-Cutter/releases).
 Сайт проекта лежит в [docs/](docs/) и публикуется через GitHub Pages.
 
 **Ключ подписи APK.** Без него каждая сборка на GitHub подписывается новым отладочным ключом, и обновление не встанет поверх старой версии. Ключ создаётся один раз:
@@ -265,7 +265,7 @@ docs/          сайт проекта (GitHub Pages)
 **YT Sound Cutter** is a free desktop app to **cut audio clips from YouTube videos** and save them as **MP3, OGG (Opus), WAV or M4A**.
 Paste a YouTube link, mark the fragment in the built-in player and get a sample-accurate sound file. Clips stay on a soundboard and play with keys 1–9.
 
-- Windows installer ([YT-Sound-Cutter-Setup.exe](https://github.com/TabletBoii/yt-sound-cutter/releases/latest/download/YT-Sound-Cutter-Setup.exe)) and portable ZIP, Linux `.deb`, `.rpm` and portable tarball, macOS app, Android APK.
+- Windows installer ([YT-Sound-Cutter-Setup.exe](https://github.com/TabletBoii/Youtube-Cutter/releases/latest/download/YT-Sound-Cutter-Setup.exe)) and portable ZIP, Linux `.deb`, `.rpm` and portable tarball, macOS app, Android APK.
 - No Python or command line: yt-dlp, ffmpeg and deno are downloaded and kept up to date automatically.
 - Works with videos, Shorts, live streams and YouTube Music; only the needed part of long videos is downloaded.
 - Loudness normalization (EBU R128), fade in/out, HTTP API, Docker image, phone access via QR code.

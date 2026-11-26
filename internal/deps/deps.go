@@ -19,8 +19,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/TabletBoii/yt-sound-cutter/internal/config"
-	"github.com/TabletBoii/yt-sound-cutter/internal/procutil"
+	"github.com/TabletBoii/Youtube-Cutter/internal/config"
+	"github.com/TabletBoii/Youtube-Cutter/internal/procutil"
 )
 
 var userAgent = "yt-sound-cutter"
