@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Нарезка звуков</title>
+  <meta name="description" content="Вырезайте звуки из видео YouTube и скачивайте их как mp3, ogg, wav или m4a.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='3' fill='%232F54EB'/%3E%3Crect x='17' y='2' width='13' height='13' rx='3' fill='%23E2A925'/%3E%3Crect x='2' y='17' width='13' height='13' rx='3' fill='%23C93A6E'/%3E%3Crect x='17' y='17' width='13' height='13' rx='3' fill='%230E7A73'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="conn-banner" id="conn-banner" role="alert" hidden></p>
+
+  <main class="page">
+    <header class="masthead">
+      <div class="toolbar">
+        <button class="btn btn-quiet" id="share-btn" type="button" hidden>С телефона</button>
+        <button class="btn btn-quiet" id="quit-btn" type="button" hidden>Выключить</button>
+      </div>
+      <h1 class="wordmark">Нарезка звуков</h1>
+      <p class="lede">Вставьте ссылку на YouTube, отметьте отрезок и скачайте его как mp3, ogg, wav или m4a.</p>
+    </header>
+
+    <section class="setup" id="setup" hidden aria-labelledby="setup-title">
+      <h2 class="setup-title" id="setup-title">Подготовка к работе</h2>
+      <p class="setup-message" id="setup-message" role="status" aria-live="polite"></p>
+      <ul class="setup-items" id="setup-items"></ul>
+      <p class="status status-error" id="setup-error" role="alert" hidden></p>
+      <button class="btn btn-primary" id="setup-retry" type="button" hidden>Повторить</button>
+    </section>
+
+    <form class="url-bar" id="url-form" autocomplete="off">
+      <label class="visually-hidden" for="url">Ссылка на видео</label>
+      <input id="url" name="url" type="text" inputmode="url" spellcheck="false"
+             placeholder="https://youtu.be/… или ссылка на Shorts" required>
+      <button class="btn btn-primary" id="open-btn" type="submit">Открыть</button>
+    </form>
+    <p class="status" id="url-status" role="status" aria-live="polite"></p>
+
+    <section class="editor" id="editor" hidden aria-labelledby="video-title">
+      <div class="player-frame">
+        <div id="player"></div>
+        <p class="player-note" id="player-note" hidden></p>
+      </div>
+      <h2 class="video-title" id="video-title"></h2>
+      <p class="video-meta" id="video-meta"></p>
+
+      <div class="timeline" id="timeline">
+        <div class="track"></div>
+        <div class="selection" id="selection"></div>
+        <div class="playhead" id="playhead" hidden></div>
+        <div class="handle handle-start" id="handle-start" role="slider" tabindex="0" aria-label="Начало отрезка"></div>
+        <div class="handle handle-end" id="handle-end" role="slider" tabindex="0" aria-label="Конец отрезка"></div>
+      </div>
+      <div class="timeline-scale">
+        <span id="view-from">0:00.00</span>
+        <button class="link-btn" id="zoom-btn" type="button">Приблизить к отрезку</button>
+        <span id="view-to">0:00.00</span>
+      </div>
+
+      <div class="marks">
+        <div class="mark">
+          <label for="start-input">Начало</label>
+          <div class="mark-row">
+            <button class="btn btn-quiet nudge" type="button" data-target="start" data-delta="-0.1" aria-label="Начало на 0,1 с раньше">−0,1</button>
+            <input class="time-input" id="start-input" type="text" inputmode="decimal" spellcheck="false">
+            <button class="btn btn-quiet nudge" type="button" data-target="start" data-delta="0.1" aria-label="Начало на 0,1 с позже">+0,1</button>
+          </div>
+          <button class="link-btn" type="button" data-take="start">Взять из плеера <kbd>I</kbd></button>
+        </div>
+        <div class="mark">
+          <label for="end-input">Конец</label>
+          <div class="mark-row">
+            <button class="btn btn-quiet nudge" type="button" data-target="end" data-delta="-0.1" aria-label="Конец на 0,1 с раньше">−0,1</button>
+            <input class="time-input" id="end-input" type="text" inputmode="decimal" spellcheck="false">
+            <button class="btn btn-quiet nudge" type="button" data-target="end" data-delta="0.1" aria-label="Конец на 0,1 с позже">+0,1</button>
+          </div>
+          <button class="link-btn" type="button" data-take="end">Взять из плеера <kbd>O</kbd></button>
+        </div>
+        <div class="mark mark-length">
+          <span class="mark-label">Длина</span>
+          <output class="length" id="length">0,00 с</output>
+          <button class="btn btn-quiet" id="preview-btn" type="button">Прослушать отрезок <kbd>P</kbd></button>
+        </div>
+      </div>
+      <p class="status status-error" id="range-status" role="status" aria-live="polite"></p>
+
+      <fieldset class="options">
+        <legend class="visually-hidden">Параметры звука</legend>
+        <div class="option">
+          <span class="option-label" id="format-label">Формат</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="format-label">
+            <label><input type="radio" name="format" value="mp3" checked><span>mp3</span></label>
+            <label><input type="radio" name="format" value="ogg"><span>ogg</span></label>
+            <label><input type="radio" name="format" value="wav"><span>wav</span></label>
+            <label><input type="radio" name="format" value="m4a"><span>m4a</span></label>
+          </div>
+          <p class="option-hint" id="format-hint"></p>
+        </div>
+        <div class="option">
+          <label class="switch">
+            <input type="checkbox" id="normalize" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>Выровнять громкость</span>
+          </label>
+          <p class="option-hint">Тихие и орущие ролики будут звучать одинаково громко</p>
+        </div>
+        <div class="option option-fades">
+          <label>Появление, с <input class="num-input" id="fade-in" type="number" min="0" max="10" step="0.1" value="0"></label>
+          <label>Затухание, с <input class="num-input" id="fade-out" type="number" min="0" max="10" step="0.1" value="0"></label>
+        </div>
+      </fieldset>
+
+      <div class="cut-row">
+        <button class="btn btn-cut" id="cut-btn" type="button">Вырезать звук</button>
+        <p class="status" id="cut-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title">Пульт</h2>
+        <p class="board-hint"><span class="board-keys">Клавиши 1–9 запускают пэды. </span>Готовые файлы хранятся <span id="ttl">60 минут</span>.</p>
+      </div>
+      <div class="pads" id="pads"></div>
+      <p class="board-empty" id="board-empty">Пока пусто. Отметьте отрезок и нажмите «Вырезать звук» — звук появится здесь кнопкой.</p>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="share-dialog" aria-labelledby="share-title">
+    <h2 class="dialog-title" id="share-title">Открыть на телефоне</h2>
+    <div id="share-off">
+      <p>Телефон должен быть в той же Wi‑Fi сети, что и этот компьютер. Звук будет вырезаться здесь, а пользоваться можно с телефона — ничего ставить на него не нужно.</p>
+      <button class="btn btn-primary" id="share-enable" type="button">Включить доступ с телефона</button>
+      <p class="option-hint">Windows может спросить, разрешить ли программе доступ к сети, — нажмите «Разрешить».</p>
+    </div>
+    <div id="share-on" hidden>
+      <img class="share-qr" id="share-qr" alt="QR-код со ссылкой для телефона" width="232" height="232">
+      <p>Наведите камеру телефона на код или откройте ссылку:</p>
+      <p class="share-url"><code id="share-url"></code></p>
+      <div class="dialog-row">
+        <button class="btn btn-quiet" id="share-copy" type="button">Скопировать ссылку</button>
+        <button class="link-btn" id="share-disable" type="button">Выключить доступ</button>
+      </div>
+      <p class="option-hint">Ссылка работает, пока на компьютере запущена программа. Сохраните её на телефоне в закладки.</p>
+    </div>
+    <p class="status" id="share-status" role="status" aria-live="polite"></p>
+    <form method="dialog" class="dialog-close">
+      <button class="btn btn-quiet">Закрыть</button>
+    </form>
+  </dialog>
+
+  <template id="pad-template">
+    <div class="pad" data-state="pending">
+      <button class="pad-hit" type="button">
+        <span class="pad-fill" aria-hidden="true"></span>
+        <span class="pad-top"><span class="pad-len"></span><span class="pad-key"></span></span>
+        <span class="pad-name"></span>
+        <span class="pad-range"></span>
+      </button>
+      <div class="pad-actions">
+        <a class="pad-download" download hidden>Скачать</a>
+        <span class="pad-message"></span>
+        <button class="pad-remove" type="button" aria-label="Убрать с пульта">Убрать</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

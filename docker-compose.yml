@@ -1,0 +1,13 @@
+services:
+  yt-sound-cutter:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - data:/data
+    environment:
+      FILE_TTL_MINUTES: "60"
+    restart: unless-stopped
+
+volumes:
+  data:

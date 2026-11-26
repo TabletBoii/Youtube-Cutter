@@ -1,0 +1,16 @@
+# Инструменты сборки (Go, Inno Setup, JDK, Android SDK) скачивает build.ps1 / build.sh
+.tools/
+# Собранные программы и установщики
+dist/
+# Данные при запуске с --server или DATA_DIR=data
+data/
+cookies.txt
+release.jks
+
+cmd/yt-sound-cutter/*.syso
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/app/src/main/jniLibs/
+android/local.properties

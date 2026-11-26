@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Нарезка звуков</string>
+    <string name="preparing">Подготовка…</string>
+    <string name="first_run">Первый запуск: распаковываю компоненты. Это займёт до минуты.</string>
+    <string name="starting">Запускаю…</string>
+    <string name="failed">Не удалось запустить: %1$s</string>
+    <string name="saved">Сохранено в «Загрузки/%1$s»</string>
+    <string name="save_failed">Не удалось сохранить файл: %1$s</string>
+</resources>

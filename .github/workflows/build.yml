@@ -1,0 +1,168 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths-ignore: ["docs/**", "**.md"]
+  pull_request:
+    paths-ignore: ["docs/**", "**.md"]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Версия в файле VERSION совпадает с тегом
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: test "v$(cat VERSION)" = "$GITHUB_REF_NAME"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: go vet ./...
+      - run: go test ./...
+
+  windows:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Установщик и portable-версии
+        shell: pwsh
+        run: ./build.ps1 -Only windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            dist/YT-Sound-Cutter-Setup.exe
+            dist/YT-Sound-Cutter-Windows-*-Portable.zip
+
+  linux:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: .deb, .rpm и portable-версии
+        run: go run ./tools/package -only linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            dist/YT-Sound-Cutter-Linux-*.deb
+            dist/YT-Sound-Cutter-Linux-*.rpm
+            dist/YT-Sound-Cutter-Linux-*-Portable.tar.gz
+
+  macos:
+    needs: test
+    runs-on: macos-latest
+    env:
+      MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+      MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+      MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go run ./tools/package -only macos
+      - name: Подпись
+        run: |
+          APP="dist/macos/Нарезка звуков.app"
+          if [ -n "$MACOS_CERTIFICATE" ]; then
+            echo "$MACOS_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+            security create-keychain -p ci build.keychain
+            security default-keychain -s build.keychain
+            security unlock-keychain -p ci build.keychain
+            security import "$RUNNER_TEMP/cert.p12" -k build.keychain -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+            security set-key-partition-list -S apple-tool:,apple: -s -k ci build.keychain
+            codesign --force --deep --options runtime --timestamp -s "$MACOS_SIGN_IDENTITY" "$APP"
+          else
+            codesign --force --deep -s - "$APP"
+          fi
+          codesign --verify --deep --strict "$APP"
+      - name: DMG и zip
+        run: |
+          mkdir -p pkg
+          cp -R "dist/macos/Нарезка звуков.app" pkg/
+          unzip -o -j dist/YT-Sound-Cutter-macOS.zip "Как открыть на Mac.txt" -d pkg
+          ditto -c -k pkg dist/YT-Sound-Cutter-macOS.zip
+          ln -s /Applications "pkg/Программы"
+          hdiutil create -volname "Нарезка звуков" -srcfolder pkg -ov -format UDZO dist/YT-Sound-Cutter-macOS.dmg
+      - name: Нотаризация
+        if: env.MACOS_CERTIFICATE != ''
+        run: |
+          xcrun notarytool submit dist/YT-Sound-Cutter-macOS.dmg \
+            --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --wait
+          xcrun stapler staple dist/YT-Sound-Cutter-macOS.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: |
+            dist/YT-Sound-Cutter-macOS.dmg
+            dist/YT-Sound-Cutter-macOS.zip
+
+  android:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+      - run: go run ./tools/package -only android
+      - name: Ключ подписи
+        if: env.ANDROID_KEYSTORE_BASE64 != ''
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          echo "ANDROID_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+      - run: gradle -p android --no-daemon assembleRelease
+      - run: cp android/app/build/outputs/apk/release/app-arm64-v8a-release.apk dist/YT-Sound-Cutter.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: dist/YT-Sound-Cutter.apk
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, linux, macos, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - run: cd out && sha256sum * > SHA256SUMS.txt
+      - name: Текст релиза
+        run: sed "s/{{TAG}}/$GITHUB_REF_NAME/g" .github/release-notes.md > "$RUNNER_TEMP/notes.md"
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Нарезка звуков ${{ github.ref_name }}
+          body_path: ${{ runner.temp }}/notes.md
+          generate_release_notes: true
+          files: out/*
